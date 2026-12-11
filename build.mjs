@@ -21,6 +21,7 @@ const ASSETS = [
   'sell-inherited-house.html',
   'sell-inherited-house-hero.png',
   'hero-family-v3.jpg',
+  'hero-cash-offer.jpg',
   'privacy-policy.html',
   'terms-of-service.html',
   'favicon.ico',
