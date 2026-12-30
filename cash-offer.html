@@ -6,25 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="facebook-domain-verification" content="dd36jzk1ukzn08p29uya4k2o4hkxer" />
 
-  <!-- Meta Pixel Code — base/init + PageView on every homepage load. NOTE: the Lead
-       event is intentionally NOT fired here; it fires in the form submit handler with a
-       shared eventID (see the #lead-form submit listener) so it dedupes with the server CAPI Lead. -->
+  <!-- Meta Pixel stub. The real fbevents.js loads after first paint or first interaction.
+       PageView and Lead still fire; calls made before the library arrives are queued. -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  n.queue=[];f.__bingoPixelSrc=v}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1397499955522386');
-  fbq('track', 'PageView');
+  window.__bingoLoadPixel = function() {
+    if (window.__bingoPixelLoaded) return;
+    window.__bingoPixelLoaded = true;
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = window.__bingoPixelSrc;
+    document.head.appendChild(t);
+    fbq('init', '1397499955522386');
+    fbq('track', 'PageView');
+  };
   </script>
   <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1397499955522386&ev=PageView&noscript=1"
   /></noscript>
-  <!-- End Meta Pixel Code -->
 
   <title>Sell Your House Fast for Cash | Bingo Home Buyers</title>
   <!-- LocalBusiness structured data (SEO + click-to-call). telephone is the primary A2P/CNAM-branded business line. -->
@@ -48,43 +52,22 @@
   <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
   <link rel="icon" type="image/png" href="icon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/plus-jakarta-sans.woff2') format('woff2'); font-weight: 600 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Inter'; src: url('/fonts/inter.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+  </style>
+  <!-- Google Maps / Places loads only when the address field is focused. Key is injected at build time. -->
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#0f2233',
-              900: '#0f2233',
-              800: '#1a3348',
-              700: '#244056',
-            },
-            brand: {
-              red: '#d63031',
-              'red-light': '#e74c3c',
-              'red-dark': '#c0392b',
-              teal: '#14374a',
-            },
-          },
-          fontFamily: {
-            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            body: ['Inter', 'system-ui', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
-  <!-- Google Maps / Places API (New) loader. Key is injected at build time from the
-       GOOGLE_MAPS_API_KEY env var (see build.mjs / serve.mjs). Never commit the real key. -->
-  <script>
-    (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
-      key: "__GOOGLE_MAPS_API_KEY__",
-      v: "weekly",
-    });
+    window.__bingoLoadMaps = function() {
+      if (window.__bingoMapsLoader) return;
+      window.__bingoMapsLoader = true;
+      (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+        key: "__GOOGLE_MAPS_API_KEY__",
+        v: "weekly",
+      });
+    };
   </script>
   <style>
     * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
@@ -584,6 +567,7 @@
     table.cmp td.row { font-weight: 600; color: #0f2233; width: 30%; }
     table.cmp td.us { font-weight: 700; color: #0f2233; background: rgba(214,48,49,0.05); }
     table.cmp td.them { color: #3a4b5a; }
+    picture { display: block; width: 100%; }
     .home-photo { width: 100%; height: auto; max-height: 520px; object-fit: cover; object-position: center 60%; border-radius: 24px; display: block; box-shadow: 0 10px 28px rgba(15,34,51,0.10); }
     .hero-rating { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: #0f2233; }
     .hero-rating .stars { color: #d63031; letter-spacing: 2px; }
@@ -753,26 +737,30 @@
       width: 900px; height: 900px;
       background: radial-gradient(circle, #d63031 0%, transparent 70%);
       top: 10%; left: -15%;
-      animation: orbDrift1 28s ease-in-out infinite;
+      animation: none;
     }
+    body.motion-ready .bg-orb--1 { animation: orbDrift1 28s ease-in-out infinite; }
     .bg-orb--2 {
       width: 700px; height: 700px;
       background: radial-gradient(circle, #14374a 0%, transparent 70%);
       top: 45%; right: -10%;
-      animation: orbDrift2 34s ease-in-out infinite;
+      animation: none;
     }
+    body.motion-ready .bg-orb--2 { animation: orbDrift2 34s ease-in-out infinite; }
     .bg-orb--3 {
       width: 600px; height: 600px;
       background: radial-gradient(circle, #d63031 0%, transparent 70%);
       bottom: 5%; left: 25%;
-      animation: orbDrift3 24s ease-in-out infinite;
+      animation: none;
     }
+    body.motion-ready .bg-orb--3 { animation: orbDrift3 24s ease-in-out infinite; }
     .bg-orb--4 {
       width: 500px; height: 500px;
       background: radial-gradient(circle, #14374a 0%, transparent 70%);
       top: 20%; right: 30%;
-      animation: orbDrift4 30s ease-in-out infinite;
+      animation: none;
     }
+    body.motion-ready .bg-orb--4 { animation: orbDrift4 30s ease-in-out infinite; }
     @keyframes orbDrift1 {
       0%, 100% { transform: translate(0, 0) scale(1); }
       25%      { transform: translate(80px, 60px) scale(1.08); }
@@ -958,10 +946,7 @@
 
   </style>
 
-  <!-- Datos imprint / visitor-identification pixel. Loaded LAST in <head> (after the Meta Pixel
-       and Google Maps loader) so it sits after any future GA4 snippet, per vendor requirement.
-       Deferred: executes after HTML parsing, so it never blocks or reorders the form logic. -->
-  <script src="https://cdn.idpixel.app/v1/idp-analytics-6a7a0d312275fd9c2df89cdd.min.js" defer></script>
+  <!-- Datos loads after first paint or first interaction, same script as before. -->
 </head>
 <body>
 
@@ -976,7 +961,7 @@
     <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
       <div style="display:flex;align-items:center;justify-content:space-between;height:92px;gap:16px;">
         <a href="/cash-offer" class="logo-mark" aria-label="Bingo Home Buyers cash offer">
-          <img src="Brand_assets/bingo_logo_transparent.png" alt="Bingo Home Buyers" style="height:110px;width:auto;object-fit:contain;margin:-14px 0;">
+          <img src="/img/logo-220.webp" srcset="/img/logo-136.webp 136w, /img/logo-220.webp 220w" sizes="(max-width: 960px) 68px, 110px" width="110" height="110" alt="Bingo Home Buyers" style="height:110px;width:auto;object-fit:contain;margin:-14px 0;">
         </a>
         <a class="header-phone" href="tel:+16149645684">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1136,7 +1121,54 @@
     </div>
 
     <div style="position:relative;z-index:2;max-width:1200px;width:100%;margin:36px auto 0;">
-      <img id="hero-photo" class="home-photo" src="/hero-cash-offer.jpg" width="1024" height="683" alt="Ohio house Bingo Home Buyers can buy for cash">
+      <picture>
+        <source id="hero-avif" type="image/avif" data-srcset="/img/hero-cash-offer-390.avif 390w, /img/hero-cash-offer-780.avif 780w, /img/hero-cash-offer-1200.avif 1200w" sizes="(max-width: 960px) 92vw, 540px">
+        <source id="hero-webp" type="image/webp" data-srcset="/img/hero-cash-offer-390.webp 390w, /img/hero-cash-offer-780.webp 780w, /img/hero-cash-offer-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 540px">
+        <img id="hero-photo" class="home-photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/hero-cash-offer.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Ohio house Bingo Home Buyers can buy for cash">
+      </picture>
+      <script>
+        (function() {
+          var params = new URLSearchParams(window.location.search);
+          var photo = document.getElementById('hero-photo');
+          var avif = document.getElementById('hero-avif');
+          var webp = document.getElementById('hero-webp');
+          if (!photo) return;
+          if (params.get('hero') === 'rough') {
+            avif.setAttribute('data-srcset', '/img/hero-rough-bungalow-390.avif 390w, /img/hero-rough-bungalow-780.avif 780w, /img/hero-rough-bungalow-1200.avif 1200w');
+            webp.setAttribute('data-srcset', '/img/hero-rough-bungalow-390.webp 390w, /img/hero-rough-bungalow-780.webp 780w, /img/hero-rough-bungalow-1200.webp 1200w');
+            photo.setAttribute('data-src', '/hero-rough-bungalow.jpg');
+            photo.alt = 'Rough Ohio brick bungalow';
+          }
+          function showPhoto() {
+            if (photo.getAttribute('src') && photo.getAttribute('src').indexOf('data:') !== 0) return;
+            avif.setAttribute('srcset', avif.getAttribute('data-srcset'));
+            webp.setAttribute('srcset', webp.getAttribute('data-srcset'));
+            photo.src = photo.getAttribute('data-src');
+          }
+          function photoInView() {
+            var rect = photo.getBoundingClientRect();
+            return rect.top < (window.innerHeight || document.documentElement.clientHeight);
+          }
+          function maybeShowPhoto() {
+            if (!photoInView()) return;
+            showPhoto();
+            window.removeEventListener('scroll', maybeShowPhoto);
+            window.removeEventListener('resize', maybeShowPhoto);
+          }
+          window.addEventListener('scroll', maybeShowPhoto, { passive: true });
+          window.addEventListener('resize', maybeShowPhoto);
+          if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function(entries) {
+              if (entries.some(function(entry) { return entry.isIntersecting; })) {
+                showPhoto();
+                io.disconnect();
+              }
+            }, { rootMargin: '0px' });
+            io.observe(photo);
+          }
+          maybeShowPhoto();
+        })();
+      </script>
     </div>
 
     <!-- Scroll indicator -->
@@ -1436,63 +1468,17 @@
 
 
   <!-- ══ FOOTER ══ -->
-  <footer style="background:#0f2233;border-top:1px solid rgba(249,248,248,0.12);padding:80px 32px 48px;">
-    <div style="max-width:1200px;margin:0 auto;">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:48px;margin-bottom:64px;">
-
-        <!-- Brand -->
-        <div style="grid-column:span 1;min-width:180px;">
-          <a href="/" class="logo-mark" style="display:inline-flex;margin-bottom:20px;">
-            <img src="Brand_assets/bingo_logo_transparent.png" alt="Bingo Home Buyers" style="height:110px;width:auto;object-fit:contain;">
-          </a>
-          <p style="font-size:14px;color:rgba(249,248,248,0.86);line-height:1.72;margin:0 0 22px;max-width:220px;">We buy houses for cash — fast, fair, and hassle-free. Any condition, any situation.</p>
-          <div style="display:flex;gap:10px;">
-            <a href="https://facebook.com/bingohomebuyers" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z" stroke="#d63031" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- On this page -->
-        <div>
-          <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(249,248,248,0.82);margin:0 0 20px;">This offer</h4>
-          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;">
-            <li><a href="#how-it-works" class="footer-link">How It Works</a></li>
-            <li><a href="#reviews"      class="footer-link">Reviews</a></li>
-            <li><a href="#compare"      class="footer-link">Compare</a></li>
-            <li><a href="#faq"          class="footer-link">FAQ</a></li>
-          </ul>
-        </div>
-
-        <!-- Main site stays a separate destination -->
-        <div>
-          <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(249,248,248,0.82);margin:0 0 20px;">Main site</h4>
-          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;">
-            <li><a href="/" class="footer-link">Bingo Home Buyers homepage</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact -->
-        <div>
-          <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(249,248,248,0.82);margin:0 0 20px;">Contact</h4>
-          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;">
-            <li><a href="mailto:info@bingohomebuyers.com" class="footer-link">info@bingohomebuyers.com</a></li>
-            <li><a href="tel:+16149645684"                class="footer-link">(614) 964-5684</a></li>
-            <li><span style="font-size:14px;color:rgba(249,248,248,0.82);">Serving Columbus, Cleveland, Akron, Dayton, Youngstown &amp; Cincinnati</span></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Bottom bar -->
-      <div style="border-top:1px solid rgba(249,248,248,0.12);padding-top:32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
-        <p style="font-size:13px;color:rgba(249,248,248,0.78);margin:0;">&copy; 2026 Bingo Home Buyers. All rights reserved.</p>
-        <div style="display:flex;gap:24px;">
-          <a href="/privacy-policy" target="_blank" rel="noopener" class="footer-link" style="font-size:13px;">Privacy Policy</a>
-          <a href="/terms-of-service" target="_blank" rel="noopener" class="footer-link" style="font-size:13px;">Terms of Service</a>
-        </div>
-      </div>
-    </div>
+  <footer style="background:#0f2233;border-top:1px solid rgba(249,248,248,0.12);padding:28px 20px 32px;text-align:center;">
+    <p style="margin:0 0 8px;color:rgba(249,248,248,0.86);font-size:14px;">We buy houses for cash — fast, fair, and hassle-free. Any condition, any situation.</p>
+    <p style="margin:0 0 8px;color:rgba(249,248,248,0.86);font-size:14px;">Serving Columbus, Cleveland, Akron, Dayton, Youngstown &amp; Cincinnati</p>
+    <p style="margin:0 0 8px;color:rgba(249,248,248,0.86);font-size:14px;">info@bingohomebuyers.com</p>
+    <p style="margin:0 0 8px;"><a href="tel:+16149645684" class="footer-link">(614) 964-5684</a></p>
+    <p style="margin:0 0 8px;font-size:13px;color:rgba(249,248,248,0.78);">&copy; 2026 Bingo Home Buyers. All rights reserved.</p>
+    <p style="margin:0;">
+      <a href="/privacy-policy" class="footer-link" style="font-size:13px;">Privacy Policy</a>
+      ·
+      <a href="/terms-of-service" class="footer-link" style="font-size:13px;">Terms of Service</a>
+    </p>
   </footer>
 
   <div class="mobile-sticky" id="mobile-sticky">
@@ -1605,6 +1591,7 @@
       let placesReady = false, AutocompleteSuggestion, AutocompleteSessionToken, sessionToken;
       async function ensurePlaces() {
         if (placesReady) return true;
+        if (window.__bingoLoadMaps) window.__bingoLoadMaps();
         if (typeof google === 'undefined' || !google.maps || !google.maps.importLibrary) return false;
         try {
           const lib = await google.maps.importLibrary('places');
@@ -1917,6 +1904,7 @@
           leadEventId = (window.crypto && crypto.randomUUID)
             ? crypto.randomUUID()
             : ('lead-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+          if (window.__bingoLoadPixel) window.__bingoLoadPixel();
           if (window.fbq) fbq('track', 'Lead', {}, { eventID: leadEventId });
         } catch (_) {}
 
@@ -2179,12 +2167,31 @@
     })();
 
     (function() {
-      var params = new URLSearchParams(window.location.search);
-      var photo = document.getElementById('hero-photo');
-      if (photo && params.get('hero') === 'rough') {
-        photo.src = '/hero-rough-bungalow.jpg';
-        photo.alt = 'Rough Ohio brick bungalow';
+      function loadThirdParty() {
+        if (window.__bingoLoadPixel) window.__bingoLoadPixel();
+        if (!window.__bingoDatosLoaded) {
+          window.__bingoDatosLoaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://cdn.idpixel.app/v1/idp-analytics-6a7a0d312275fd9c2df89cdd.min.js';
+          s.defer = true;
+          document.head.appendChild(s);
+        }
       }
+      var thirdPartyScheduled = false;
+      function scheduleThirdParty() {
+        if (thirdPartyScheduled) return;
+        thirdPartyScheduled = true;
+        if ('requestIdleCallback' in window) requestIdleCallback(loadThirdParty, { timeout: 1500 });
+        else setTimeout(loadThirdParty, 0);
+      }
+      window.addEventListener('load', function() {
+        document.body.classList.add('motion-ready');
+        // Wait until first paint has settled so pixel work does not become the LCP.
+        setTimeout(scheduleThirdParty, 2000);
+      });
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function(evt) {
+        window.addEventListener(evt, loadThirdParty, { once: true, passive: true });
+      });
       function focusForm() {
         var input = document.getElementById('address-input');
         var hero = document.getElementById('hero');

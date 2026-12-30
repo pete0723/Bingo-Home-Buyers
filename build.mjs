@@ -23,6 +23,8 @@ const ASSETS = [
   'hero-family-v3.jpg',
   'hero-cash-offer.jpg',
   'hero-rough-bungalow.jpg',
+  'img',
+  'fonts',
   'privacy-policy.html',
   'terms-of-service.html',
   'favicon.ico',
