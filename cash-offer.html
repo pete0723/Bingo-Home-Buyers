@@ -568,7 +568,7 @@
     table.cmp td.us { font-weight: 700; color: #0f2233; background: rgba(214,48,49,0.05); }
     table.cmp td.them { color: #3a4b5a; }
     picture { display: block; width: 100%; }
-    .home-photo { width: 100%; height: auto; max-height: 520px; object-fit: cover; object-position: center 60%; border-radius: 24px; display: block; box-shadow: 0 10px 28px rgba(15,34,51,0.10); }
+    .home-photo { width: 100%; height: auto; aspect-ratio: 1024 / 683; max-height: 520px; min-height: 220px; object-fit: cover; object-position: center 60%; border-radius: 24px; display: block; background: #e7e2df; box-shadow: 0 10px 28px rgba(15,34,51,0.10); }
     .hero-rating { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: #0f2233; }
     .hero-rating .stars { color: #d63031; letter-spacing: 2px; }
     .header-phone { display: inline-flex; align-items: center; gap: 8px; color: #F9F8F8; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px; padding: 10px 16px; border: 1px solid rgba(249,248,248,0.28); border-radius: 100px; }
@@ -790,82 +790,25 @@
       transition: none;
     }
 
-    /* ── Scroll reveal animations ── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
+    /* Content stays visible unless desktop JS opts into a reveal. */
+    .reveal, .reveal-left, .reveal-right, .reveal-3d, .reveal-scale, .reveal-lift {
       opacity: 1;
-      transform: translateY(0) rotateX(0) rotateY(0) scale(1);
+      transform: none;
     }
-    .reveal-stagger-1 { transition-delay: 0.1s; }
-    .reveal-stagger-2 { transition-delay: 0.22s; }
-    .reveal-stagger-3 { transition-delay: 0.34s; }
-    .reveal-stagger-4 { transition-delay: 0.46s; }
-
-    /* Slide from left */
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-120px) translateY(20px);
-      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-left.visible {
-      opacity: 1;
-      transform: translateX(0) translateY(0);
-    }
-
-    /* Slide from right */
-    .reveal-right {
-      opacity: 0;
-      transform: translateX(120px) translateY(20px);
-      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-right.visible {
-      opacity: 1;
-      transform: translateX(0) translateY(0);
-    }
-
-    /* 3D card tilt — cards appear to flip up from below */
-    .reveal-3d {
-      opacity: 0;
-      transform: perspective(800px) rotateX(16deg) translateY(70px) scale(0.92);
-      transform-origin: bottom center;
-      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-3d.visible {
-      opacity: 1;
-      transform: perspective(800px) rotateX(0) translateY(0) scale(1);
-    }
-
-    /* Scale up — zoom in from smaller */
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.82) translateY(40px);
-      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-scale.visible {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-
-    /* Lift up — 3D rise for CTA */
-    .reveal-lift {
-      opacity: 0;
-      transform: perspective(600px) rotateX(10deg) translateY(80px);
-      transform-origin: bottom center;
-      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal-lift.visible {
-      opacity: 1;
-      transform: perspective(600px) rotateX(0) translateY(0);
+    .reveal-stagger-1, .reveal-stagger-2, .reveal-stagger-3, .reveal-stagger-4 { transition-delay: 0s; }
+    @media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+      html.reveal-ready .reveal:not(.visible) { opacity: 0; transform: translateY(32px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+      html.reveal-ready .reveal-left:not(.visible) { opacity: 0; transform: translateX(-120px) translateY(20px); transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); }
+      html.reveal-ready .reveal-right:not(.visible) { opacity: 0; transform: translateX(120px) translateY(20px); transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); }
+      html.reveal-ready .reveal-3d:not(.visible) { opacity: 0; transform: perspective(800px) rotateX(16deg) translateY(70px) scale(0.92); transform-origin: bottom center; transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+      html.reveal-ready .reveal-scale:not(.visible) { opacity: 0; transform: scale(0.82) translateY(40px); transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+      html.reveal-ready .reveal-lift:not(.visible) { opacity: 0; transform: perspective(600px) rotateX(10deg) translateY(80px); transform-origin: bottom center; transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+      html.reveal-ready .reveal.visible,
+      html.reveal-ready .reveal-left.visible,
+      html.reveal-ready .reveal-right.visible,
+      html.reveal-ready .reveal-3d.visible,
+      html.reveal-ready .reveal-scale.visible,
+      html.reveal-ready .reveal-lift.visible { opacity: 1; transform: none; }
     }
 
     /* ── Responsive helpers ── */
@@ -926,7 +869,7 @@
       #hero .hero-bullets { grid-template-columns: 1fr !important; gap: 6px !important; margin-top: 8px; }
       #hero .hero-bullets > div:nth-child(n+2) { display: none !important; }
       #hero .hero-rating, #hero .section-pill { margin-bottom: 6px !important; }
-      .home-photo { max-height: 200px; }
+      .home-photo { max-height: 200px; min-height: 200px; }
       .review-track { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; }
       .review-track > .glass-card { min-width: 82%; scroll-snap-align: start; }
       .compare-toggle { display: inline-flex; min-height: 48px; margin: 0 auto 12px; }
@@ -939,7 +882,12 @@
       html, body { overflow-x: hidden; max-width: 100%; }
       #navbar > div { padding-left: 12px !important; padding-right: 12px !important; }
       .header-phone { padding: 10px 12px; font-size: 14px; white-space: nowrap; }
-      .reveal-left, .reveal-right, .reveal-3d, .reveal-scale, .reveal-lift { transform: none !important; }
+      .reveal, .reveal-left, .reveal-right, .reveal-3d, .reveal-scale, .reveal-lift,
+      .reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-3d.visible, .reveal-scale.visible, .reveal-lift.visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
       footer { padding: 28px 16px 24px !important; }
       footer > div > div:first-child { gap: 18px !important; margin-bottom: 18px !important; }
     }
@@ -1124,7 +1072,7 @@
       <picture>
         <source id="hero-avif" type="image/avif" data-srcset="/img/hero-cash-offer-390.avif 390w, /img/hero-cash-offer-780.avif 780w, /img/hero-cash-offer-1200.avif 1200w" sizes="(max-width: 960px) 92vw, 540px">
         <source id="hero-webp" type="image/webp" data-srcset="/img/hero-cash-offer-390.webp 390w, /img/hero-cash-offer-780.webp 780w, /img/hero-cash-offer-1200.webp 1200w" sizes="(max-width: 960px) 92vw, 540px">
-        <img id="hero-photo" class="home-photo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-src="/hero-cash-offer.jpg" width="1024" height="683" loading="lazy" decoding="async" alt="Ohio house Bingo Home Buyers can buy for cash">
+        <img id="hero-photo" class="home-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='683'%3E%3Crect width='1024' height='683' fill='%23e7e2df'/%3E%3C/svg%3E" data-src="/hero-cash-offer.jpg" width="1024" height="683" decoding="async" alt="Ohio house Bingo Home Buyers can buy for cash">
       </picture>
       <script>
         (function() {
@@ -1147,7 +1095,8 @@
           }
           function photoInView() {
             var rect = photo.getBoundingClientRect();
-            return rect.top < (window.innerHeight || document.documentElement.clientHeight);
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            return rect.top < vh + 300 && rect.bottom > -300;
           }
           function maybeShowPhoto() {
             if (!photoInView()) return;
@@ -1163,12 +1112,16 @@
                 showPhoto();
                 io.disconnect();
               }
-            }, { rootMargin: '0px' });
+            }, { rootMargin: '300px 0px' });
             io.observe(photo);
           }
           maybeShowPhoto();
+          window.addEventListener('load', function() { setTimeout(maybeShowPhoto, 0); });
         })();
       </script>
+      <noscript>
+        <img class="home-photo" src="/hero-cash-offer.jpg" width="1024" height="683" alt="Ohio house Bingo Home Buyers can buy for cash">
+      </noscript>
     </div>
 
     <!-- Scroll indicator -->
@@ -1501,6 +1454,8 @@
 
     // ── Scroll reveal + staggered cards ──
     (function() {
+      // Mobile keeps every section visible. Desktop may animate only after the observer is ready.
+      if (window.matchMedia('(max-width: 960px)').matches || !('IntersectionObserver' in window)) return;
       // Section headers — alternate left/right slide direction
       const pills = document.querySelectorAll('.section-pill');
       pills.forEach((pill, i) => {
@@ -1546,6 +1501,13 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
       document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-3d, .reveal-scale, .reveal-lift').forEach(el => observer.observe(el));
+      document.documentElement.classList.add('reveal-ready');
+      // If the observer never marks a block visible, show it anyway.
+      setTimeout(function() {
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-3d, .reveal-scale, .reveal-lift').forEach(function(el) {
+          el.classList.add('visible');
+        });
+      }, 2500);
     })();
 
     // ── Two-step lead form: Google Places (New) address autocomplete + GHL webhook ──
